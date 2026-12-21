@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Char Dham — the journey film</title><meta name="description" content="Animated 40-second map film of the Char Dham yatra by road from Haridwar."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap"></noscript><link rel="stylesheet" href="css/film.css"></head><body><div id="stage">
+ <div id="world"><img src="img/map/relief-map-film.webp" alt="Relief map of Garhwal"><svg id="vec" width="1440" height="900" viewBox="0 0 1440 900"></svg></div>
+ <div class="ov" id="shadeT" style="left:0;top:0;width:1440px;height:260px;background:linear-gradient(180deg,rgba(251,244,232,.85),rgba(251,244,232,0))"></div>
+ <div class="ov" style="left:0;top:560px;width:1440px;height:340px;background:linear-gradient(180deg,rgba(251,244,232,0),rgba(251,244,232,.9))"></div>
+ <div class="ov" style="left:0;top:0;width:620px;height:900px;background:linear-gradient(90deg,rgba(251,244,232,.75),rgba(251,244,232,0))"></div>
+ <div class="ov" style="left:0;top:0;width:1100px;height:480px;background:radial-gradient(ellipse at 0 0,rgba(251,244,232,.85),rgba(251,244,232,0) 70%)"></div>
+ <div class="ov" id="scrim" style="left:0;top:0;width:1440px;height:900px;background:rgba(251,244,232,.72);opacity:0"></div>
+ <div class="ov" id="hud" style="left:64px;top:52px">
+   <div class="k">Char Dham · 10 days · by daylight</div>
+   <div class="disp" id="day" style="font-size:76px;line-height:1;margin-top:14px">Day 1</div>
+   <div id="route" style="font:500 21px/1.2 Inter;color:#3B4843;margin-top:8px">Haridwar</div>
+   <div style="display:flex;gap:26px;margin-top:18px">
+     <div><div class="disp" id="km" style="font-size:30px;color:#B4471C">0</div><div style="font:500 12px/1 Inter;letter-spacing:1.4px;color:#5F6B66;margin-top:4px">KM DRIVEN</div></div>
+     <div><div class="disp" id="alt" style="font-size:30px;color:#B4471C">314 m</div><div style="font:500 12px/1 Inter;letter-spacing:1.4px;color:#5F6B66;margin-top:4px">ALTITUDE</div></div></div>
+ </div>
+ <div class="ov glass" id="card" style="left:1040px;top:120px;width:340px;overflow:hidden;opacity:0">
+   <img id="cimg" src="" style="display:block;width:340px;height:198px;object-fit:cover">
+   <div style="padding:16px 20px 18px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="disp" id="cname" style="font-size:34px;line-height:1"></span><span id="calt" style="font:600 14px/1 Inter;color:#B4471C"></span></div>
+   <div id="cdeva" style="font:400 20px/1.3 'Tiro Devanagari Sanskrit';color:#B4471C;margin-top:4px"></div>
+   <div id="ctag" style="font:italic 500 20px/1.2 'Fraunces';color:#B4471C;margin-top:4px"></div></div></div>
+ <img class="ov" id="golu" src="img/golu/namaste.webp" style="left:34px;top:500px;width:153px;height:394px">
+ <div class="ov glass" id="bubble" style="left:184px;top:620px;width:400px;padding:16px 20px">
+   <div class="k" style="font-size:10.5px;letter-spacing:2px">Golu</div>
+   <div id="say" style="font:400 18px/1.42 Inter;color:#143A33;margin-top:6px"></div></div>
+ <div class="ov" id="tl" style="left:640px;top:838px;width:720px;height:50px"></div>
+ <div class="ov" id="fin" style="left:0;top:300px;width:1440px;text-align:center;opacity:0">
+   <div class="k">Haridwar · Day 10</div>
+   <div class="disp" style="font-size:72px;line-height:1.05;margin-top:16px">Home, with stories<br>for a lifetime.</div>
+   <div style="margin-top:28px;display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;background:#0E6B4E;color:#fff;font:600 18px/1 Inter">Plan my yatra</div></div>
+ <div id="bar"></div>
+ <div id="ctl"><button id="play">Pause</button><button class="g" id="again">Replay</button></div>
+</div>
+<script src="js/film.js"></script></body></html>
