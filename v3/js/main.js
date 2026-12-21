@@ -30,7 +30,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)box.classList.ad
 
 /* film */
 const dlg=$('#film'),fr=$('#filmFrame');
-$$('[data-film]').forEach(b=>b.addEventListener('click',()=>{fr.src='film.html';dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}));
+$$('[data-film]').forEach(b=>b.addEventListener('click',()=>{fr.src='../film.html';dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}));
 const closeFilm=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
 $('#filmClose').onclick=closeFilm;dlg.addEventListener('close',()=>{fr.src='about:blank'});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeFilm()});
@@ -131,7 +131,7 @@ const note=$('#optnote');const ked=()=>{const v=$('input[name=ked]:checked').val
 $$('input[name=ked]').forEach(r=>r.addEventListener('change',ked));ked();
 
 /* family updates */
-const FAM={"d1": {"img": "img/photos/family-d1.webp", "alt": "The road along the river on the way to Barkot", "k": "Sample family update · Day 1", "t": "“Barkot pahunch gaye. Kal Yamunotri jayenge.”", "p": "A short evening message tells the family where the day ended and what comes next. Agree on a contact time before departure."}, "d6": {"img": "img/photos/family-d6.webp", "alt": "Kedarnath temple with the Himalaya behind", "k": "Sample family update · Days 5–7", "t": "“Darshan ho gaye. Kal subah neeche utrenge.”", "p": "The phone network is patchy on the Kedarnath trail. The driver waits below and sends the update as soon as your parents are back in signal."}, "d8": {"img": "img/photos/family-d8.webp", "alt": "Kedarnath temple under the mountains", "k": "12-day route · Day 8", "t": "A day to rest in Guptkashi.", "p": "After the trek, a spare day gives knees and lungs time to recover — and the family some breathing room before Badrinath."}};
+const FAM={"d1": {"img": "../img/photos/family-d1.webp", "alt": "The road along the river on the way to Barkot", "k": "Sample family update · Day 1", "t": "“Barkot pahunch gaye. Kal Yamunotri jayenge.”", "p": "A short evening message tells the family where the day ended and what comes next. Agree on a contact time before departure."}, "d6": {"img": "../img/photos/family-d6.webp", "alt": "Kedarnath temple with the Himalaya behind", "k": "Sample family update · Days 5–7", "t": "“Darshan ho gaye. Kal subah neeche utrenge.”", "p": "The phone network is patchy on the Kedarnath trail. The driver waits below and sends the update as soon as your parents are back in signal."}, "d8": {"img": "../img/photos/family-d8.webp", "alt": "Kedarnath temple under the mountains", "k": "12-day route · Day 8", "t": "A day to rest in Guptkashi.", "p": "After the trek, a spare day gives knees and lungs time to recover — and the family some breathing room before Badrinath."}};
 $$('input[name=fam]').forEach(r=>r.addEventListener('change',()=>{const f=FAM[r.value];const im=$('#famImg');
   const swap=()=>{im.src=f.img;im.alt=f.alt;$('#famK').textContent=f.k;$('#famT').textContent=f.t;$('#famP').textContent=f.p;im.style.opacity=1};
   if(RM.matches)swap();else{im.style.opacity=.2;setTimeout(swap,220)}}));

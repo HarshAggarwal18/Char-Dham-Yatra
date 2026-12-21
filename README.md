@@ -1,127 +1,134 @@
-# Char Dham Yatra — the yatra, told as you scroll
+# Char Dham Yatra — website design versions
 
-A UI/UX design prototype for a private-taxi Char Dham yatra from Haridwar. The page tells the journey as a story: scrolling down the page *is* the trip, from the evening aarti at Har Ki Pauri, over 1,245 km of mountain road and four dhams, and home again. Golu, a Garhwali guide, travels with you the whole way.
+A UI/UX design project: a website for a private-taxi Char Dham yatra from Haridwar, for families (often sons and daughters booking for parents over 60). Every version stays live in its own folder, so the design can be compared side by side and its changes explained.
 
-**Live site:** https://harshaggarwal18.github.io/Char-Dham-Yatra/
+| | Link |
+|---|---|
+| **All versions and side-by-side compare** | https://harshaggarwal18.github.io/Char-Dham-Yatra/ |
+| **Version 4 — Follow the road** (latest) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v4/ |
+| **Version 3 — The scroll journey** | https://harshaggarwal18.github.io/Char-Dham-Yatra/v3/ |
 
-![Desktop: the opening screen](docs/desktop-hero.jpg)
+![Version 4: the chosen route draws itself on a relief map beside the yatra choices](docs/v4-desktop.jpg)
 
-> **This is a design prototype for a college UI/UX assignment, not a real business.** The brand, fares, driver profile and phone numbers are samples. The Call and WhatsApp buttons only show a message, and the enquiry form sends nothing.
+> **This is a design prototype for a college UI/UX assignment, not a real business.** The brand, fares, driver profile and messages are samples; distances and times are approximate. The Call and WhatsApp buttons only show a message, and the enquiry form sends nothing.
 
 ---
 
-## The design idea
+## Version 4 — Follow the road
 
-**Who it is for.** Mostly sons and daughters booking a Char Dham yatra for parents over 60, often on a phone, often comparing several taxi operators. Their questions are practical (*how much, in total? is it safe? will my parents manage the walks? will I hear from them?*), but the reason anyone makes this journey is not.
+**The idea:** pick a yatra and the map draws your road. Then scroll to drive it: one day, one place and one message at a time.
 
-**Story first, then the trip.** The page first answers *why go*: each dham opens with its legend. Only after that does it answer *how*: the road day by day, the pace for parents and the fare. The booking path is never more than one tap away, though: the fixed bar on phones and the "Get exact fare" buttons let anyone skip the story.
+### What changed after version 3, and why
 
-**Trust through things you can check, not claims.** No made-up review counts or "10,000+ happy pilgrims". Instead:
-- The fare is shown as a range, with what is and isn't included written out, before any token is paid.
-- "Never after dark": the itinerary is planned so no drive runs past sunset.
-- The driver card lists the documents that were checked (licence, police verification, permit, Green Card).
-- Official sources are named: yatra registration on the Uttarakhand portal, helicopters only through IRCTC HeliYatra.
-
-**Light, warm and readable.** Cream paper, deep green and rust; large type and 52–60 px buttons for older eyes. Every main text/background pair meets WCAG AA contrast.
-
-## How the scroll journey works
-
-| What you see | How it works |
+| Problem seen in v3 | Change in v4 |
 |---|---|
-| **Trip counter** in the bar under the header ("Day 3 · 262 km · Barkot → Uttarkashi"), with a gold taxi moving along the route | Every story section has a `data-od="day|km from|km to|label"` attribute. On scroll, `js/main.js` finds the section at 45% of the screen height and interpolates the kilometres through it. |
-| **Five road sections** between the dhams, where Golu's car drives along a winding road past km stones | The road is an SVG drawn by `buildRoad()` to fit the screen. The car follows the path with `getPointAtLength()` and tilts with the road; how far it has driven comes from how far the section has scrolled. |
-| **Four dham chapters** (Yamunotri, Gangotri, Kedarnath, Badrinath) | Legend with a drop cap, a photo with a "memory" card, Golu in that dham's scene, then "Your day here": day, altitude, the walk and one tip. |
-| **Mountains and photos that move slightly slower than the page** | Light parallax on layers and on images marked `data-par`. |
-| **The 40-second journey film** ("Watch the journey") | `film.html` animates the route on a relief map, day by day. |
+| Too much information on each screen; the eye had nowhere to settle | **One idea per screen.** Each step shows one card with one headline and one action. Longer text (the legends) opens only when asked, in a "Read the legend" dialog. |
+| Hard to tell where you are on the journey | **A map that stays put.** The journey section pins a relief map to the screen. Golu's car drives each leg as you scroll, the camera follows it, and a day counter, a kilometre counter and a stop timeline update together. |
+| The journey film was hidden behind a small green button | **The hero is the film.** The chosen route draws itself behind the headline in a loop; on phones the camera rides with the car, then pulls back to show the whole route. "Watch the film" is a large, separate button. |
+| Sections looked alike, so the trip felt monotonous | **A rhythm.** Drives (light map, small card) alternate with arrivals (full-screen photograph, big place name), so each dham feels like reaching somewhere. |
+| One fixed itinerary | **Choose your yatra.** Char Dham, Do Dham, Kedarnath or Badrinath: the hero map, the journey, the timeline and the fare all follow the choice. |
 
-Everything respects the *reduce motion* setting: with it on, nothing animates.
+### How it works
 
-## Where Golu appears (all 24 poses)
-
-| Section | Pose |
+| What you see | How it is built |
 |---|---|
-| Opening screen | Namaste |
-| Prologue, Har Ki Pauri | With a diya by the Ganga |
-| The map | On the mountain road |
-| Day 1, Haridwar → Barkot | Opening the taxi door |
-| Day 3, Barkot → Uttarkashi | Carrying chai |
-| Day 5, Uttarkashi → Guptkashi | Under an umbrella in the rain |
-| Day 8, Guptkashi → Badrinath | Sleepy |
-| Days 9–10, the way home | Peaceful |
-| Each dham chapter | His Yamunotri, Gangotri, Kedarnath and Badrinath scenes |
-| Home again | Laughing; "wow" above the moments |
-| Now, plan yours | Holding the route map |
-| Senior Yatra | Caring |
-| For families | On the phone |
-| Taxi fares | Waving with the taxi; holding the fare sheet; confirmed after the form |
-| Who drives you | Driving |
-| Before you go | With luggage |
+| **Hero:** four yatra choices; the route draws itself on the map, with Golu's car | `MapView` in `v4/js/main.js` places a 1440 × 900 relief map, the roads (SVG) and pins inside a camera layer moved with `translate3d` and `scale`. The hero loop draws the route over 7 s, holds, then fades and starts again. |
+| **Journey:** a pinned map, then full-screen arrivals | The section is a tall scroll area with a `position: sticky` stage. The itinerary is a list of *beats*: a **drive** (0.8 screen of scrolling) draws one leg and moves the car while the camera fits that leg; an **arrival** (1.05 screens) fades in the place's photograph with a slow zoom and its card. |
+| **Day, kilometres and timeline** | Each drive beat carries its start and end kilometres; the counter interpolates between them as you scroll. Timeline stops are placed in proportion to their kilometres, and the small car rides along it. |
+| **Fare** | Sample per-day ranges × days (plus rest days if "parents over 60" is on) for the chosen car. Too many travellers for a car switches to a bigger one. |
+| **Fast on phones** | Phones get the 1440 px map only; photos and Golu poses in the journey load just before you reach them. |
+
+With the *reduce motion* setting on, the hero shows the whole route at once instead of looping, and decorative animations stop; the journey still moves only as you scroll.
+
+### Where Golu appears in v4
+
+| Place | Pose |
+|---|---|
+| Opening screen (desktop) | Namaste |
+| Haridwar, the evening before | With a diya by the Ganga |
+| Each dham arrival | His Yamunotri, Gangotri, Kedarnath and Badrinath scenes |
+| Home again | Laughing |
+| Drive cards | Opening the taxi door, caring, chai, holding the map, umbrella, luggage, sleepy, peaceful (depending on the leg) |
+| Tips on arrival cards | Small round avatar |
+| Safe hands | Driving |
+| Fare | Holding the fare sheet; confirmed after the form |
 | Questions | Winking |
 | Goodbye | Waving |
-| Small round avatar | Next to every tip |
-| The film | Namaste |
+| On the map | Golu's car |
+
+### Editing version 4
+
+- **Colours and fonts:** the `:root` block at the top of `v4/css/style.css`.
+- **Places, legends, facts and tips:** `const DHAM` in `v4/js/main.js`.
+- **Sample fares:** `const VEH` in `v4/js/main.js`.
+- **Questions:** `const QA` in `v4/js/main.js`.
+- **Itineraries, kilometres, drive notes and Golu's lines:** `v4/js/data.js` (`window.YATRAS`). The map coordinates in the same file (`window.MAP`) are in 1440 × 900 map units.
+- **Text in the sections:** directly in `v4/index.html`.
+
+## Version 3 — The scroll journey
+
+A light, inviting theme with all 24 Golu poses. A trip counter and a winding road with Golu's car run as you scroll, followed by four dham chapters (legend, photo and "your day here"), a senior pace planner, sample family updates, a fare calculator and a "before you go" checklist.
+
+It is kept unchanged as the starting point for version 4. Its code is in `v3/`; data you might change there is in `v3/js/main.js` (`VEH`, `KED`, `FAM`, `STOPKM`).
+
+| A road section | A dham chapter | The fare |
+|---|---|---|
+| ![Road section](docs/v3-road.jpg) | ![Kedarnath chapter](docs/v3-chapter.jpg) | ![Fare calculator](docs/v3-fare.jpg) |
+
+## Design principles across versions
+
+- **Story first, booking always one tap away.** The page answers *why go* before *how*, but "Get fare" stays in the header.
+- **Trust through things you can check, not claims.** No made-up review counts. The fare is shown as a range with what is and isn't included; no driving after dark; the driver card lists the checks done; official sources are named (yatra registration on the Uttarakhand portal, helicopters only through IRCTC HeliYatra).
+- **Readable for older eyes.** Large type, buttons at least 50 px tall, and every main text/background pair meets WCAG AA contrast.
 
 ## What's in the folder
 
 ```
-index.html        the page (sections are marked with <!-- ===== name ===== --> comments)
-film.html         the journey film, opened in a dialog from the page
+index.html        versions page with the side-by-side compare
+v4/               version 4: index.html, css/style.css, js/main.js, js/data.js
+v3/               version 3: index.html, css/style.css, js/main.js
+film.html         the 40-second journey film (shared by both versions), with css/film.css and js/film.js
 404.html          "This road isn't on the map" page for wrong links
-css/style.css     all page styles; colours and fonts are custom properties in :root
-css/film.css      film styles
-js/main.js        menu, scroll journey, map, fare calculator, tabs, form, checklist
-js/film.js        film animation and its route data
-img/photos/       photographs (WebP)
+img/photos/       photographs used by v3
+img/arrive/       full-screen arrival photographs used by v4 (wide and tall crops)
 img/golu/         the 24 Golu poses, plus the car and round avatar
-img/map/          relief maps (a smaller copy is used on phones)
-docs/             screenshots for this README
+img/map/          relief maps
+docs/             screenshots for this README and the versions page
 ```
 
 There is no build step and no library: plain HTML, CSS and JavaScript.
 
-## Run it on your computer
+## Adding another version
 
-Open `index.html` in a browser, or serve the folder so the film and paths behave exactly as online:
+1. Copy `v4/` to `v5/` and change it.
+2. Add a card for it in the root `index.html` (copy the version 4 `<article>`), and an `<option>` in both compare menus.
+3. Commit and push; GitHub Pages publishes it at `/v5/` within a minute or two, and the older versions stay live.
+
+## Run it on your computer
 
 ```bash
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Things you might want to change
-
-- **Colours and fonts:** the `:root` block at the top of `css/style.css` (`--cream`, `--deep`, `--rust`, `--wa`, …).
-- **Sample fares:** `const VEH` in `js/main.js` (per-day range and seats for each car).
-- **Kedarnath options text:** `const KED` in `js/main.js`.
-- **Family update tabs:** `const FAM` in `js/main.js`.
-- **Kilometres per stop for the trip counter:** `const STOPKM` in `js/main.js`, and the `data-od` attributes in `index.html`.
-- **Text:** directly in `index.html`; search for the section name, e.g. `kedarnath`.
-- **Icons:** one shared set at the top of `<body>`; use one with `<svg class="ico"><use href="#i-pin"/></svg>`.
-
-## Putting it online with GitHub Pages
-
-1. In this repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, and save.
-3. After a minute or two the site is live at https://harshaggarwal18.github.io/Char-Dham-Yatra/.
-
 ## Quality checks
 
-Measured with Lighthouse 12 on a local copy (21 Dec 2026):
+Lighthouse 12 on a local copy (21 Dec 2026):
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Phone (simulated slow 4G) | 83 | 100 | 100 | 100 |
-| Desktop | 99 | 100 | 100 | 100 |
+| v4, phone (simulated slow 4G) | 98 | 100 | 100 | 100 |
+| v4, desktop | 100 | 100 | 100 | 100 |
+| v3, phone (simulated slow 4G) | 83 | 100 | 100 | 100 |
+| v3, desktop | 99 | 100 | 100 | 100 |
 
-Also tested in Chromium at 1440 px, 820 px and 390 px widths: fare calculator, seat-limit switch, form validation, tabs, checklist memory, menu, film and the scroll-driven car and trip counter.
+Version 4 was also tested in Chromium at 1440 × 900 and 390 × 844: yatra choice syncing between the hero and the fare, the journey rebuilding per yatra, the day and kilometre counters, the legend dialog, fare changes (car, rest days, travellers and the seat-limit switch), form validation, the film dialog, and no horizontal scrolling.
 
-## Screenshots
+## Screenshots of version 4
 
-| A road section | A dham chapter | The fare |
+| A drive | An arrival | Phone |
 |---|---|---|
-| ![Road section](docs/desktop-road.jpg) | ![Kedarnath chapter](docs/desktop-chapter.jpg) | ![Fare calculator](docs/desktop-fare.jpg) |
-
-![Phone screens](docs/phone.jpg)
+| ![Day 1 drive, Haridwar to Barkot](docs/v4-journey-drive.jpg) | ![Arriving at Yamunotri](docs/v4-journey-arrive.jpg) | ![Phone: a drive on the map](docs/v4-phone-journey.jpg) |
 
 ## Credits
 
@@ -137,7 +144,7 @@ Also tested in Chromium at 1440 px, 820 px and 390 px widths: fare calculator, s
   - "Badrinath Temple in evening" by Asish Das75
   - "Road to Gangotri" by Harisharma.atc
   - "Kedarnath Temple and himalayas" by Manaswrites
-- **Relief map** rendered from open elevation data.
+- **Relief map** rendered from open elevation data (Terrain Tiles on AWS). The roads and rivers on it are approximate: drawn through the real towns on each day's route, following the valleys, not traced from a road map.
 - **Golu** mascot illustrations: AI-generated by the project author.
 - **Fonts** from Google Fonts: Fraunces, Inter, Caveat and Tiro Devanagari Hindi.
 - **AI use:** designed and built with AI assistance (Claude), as allowed for this assignment.
