@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Char Dham Taxi — v5C · Milestones</title>
+<meta name="description" content="Pick Char Dham, Do Dham, Kedarnath or Badrinath and follow the road from Haridwar, one day at a time, with Golu as your guide. A UI/UX design prototype.">
+<meta name="theme-color" content="#FBF4E8">
+<link rel="canonical" href="https://harshaggarwal18.github.io/Char-Dham-Yatra/v5c/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Char Dham Taxi — choose your yatra, follow the road">
+<meta property="og:description" content="Follow the road from Haridwar to the dhams, one day at a time, with Golu as your guide.">
+<meta property="og:url" content="https://harshaggarwal18.github.io/Char-Dham-Yatra/v5c/">
+<meta property="og:image" content="https://harshaggarwal18.github.io/Char-Dham-Yatra/docs/v4-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap"></noscript>
+<link rel="preload" as="image" href="../img/map/relief-map-1440.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#journey">Skip to the journey</a>
+
+<!-- Line icons, used as <svg class="ico"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="Char Dham Taxi, back to the start"><svg width="40" height="36" viewBox="0 0 44 40" aria-hidden="true"><circle cx="29" cy="12" r="6.5" fill="#B4471C"/><path d="M1 37 L15 13 L22 24 L28 17 L43 37 Z" fill="#0D3B34"/><path d="M15 13 L19 20 L16.5 18.6 L13.6 20.8 L12.2 18 Z" fill="#FBF4E8"/><path d="M12 37 C17 32 23 33 25.5 28.5" stroke="#E9B65C" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><b>Char Dham Taxi</b></a>
+  <nav class="nav" aria-label="Main"><a href="#journey">The journey</a><a href="#trust">Safe hands</a><a href="#fare">Fares</a><a href="#faq">Questions</a></nav>
+  <a class="btn btn-wa btn-sm" href="#fare">Get fare</a>
+</header>
+
+<main>
+
+<!-- ============ HERO: pick a milestone; that road is drawn once, calmly ============ -->
+<section class="hero hero-c" id="hero" aria-labelledby="h1">
+  <div class="hero-map" id="heroMap" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-foot">
+    <p class="hero-cap" id="heroCap" aria-hidden="true"><b>Day 1</b><span>Haridwar → Barkot</span></p>
+    <button class="replay" id="replay" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>Watch again</span></button>
+  </div>
+  <div class="hero-in">
+    <p class="kicker">Char Dham Yatra · by road from Haridwar</p>
+    <h1 id="h1">Char Dham, <em>apni raftaar se.</em></h1>
+    <p class="lead">Where are you headed? Pick a milestone, and Golu shows you the road.</p>
+    <fieldset class="stones" id="stones">
+      <legend class="sr">Choose your yatra</legend>
+      <label><input type="radio" name="yatra" value="char" checked><span class="ms"><span class="ms-top"><i lang="hi">चारधाम</i><b>Char Dham</b></span><span class="ms-km"><b>1,400</b><small>km</small></span></span><span class="ms-days">10 days</span></label>
+      <label><input type="radio" name="yatra" value="do"><span class="ms"><span class="ms-top"><i lang="hi">दो धाम</i><b>Do Dham</b></span><span class="ms-km"><b>800</b><small>km</small></span></span><span class="ms-days">6 days</span></label>
+      <label><input type="radio" name="yatra" value="ked"><span class="ms"><span class="ms-top"><i lang="hi">केदारनाथ</i><b>Kedarnath</b></span><span class="ms-km"><b>520</b><small>km</small></span></span><span class="ms-days">4 days</span></label>
+      <label><input type="radio" name="yatra" value="bad"><span class="ms"><span class="ms-top"><i lang="hi">बद्रीनाथ</i><b>Badrinath</b></span><span class="ms-km"><b>650</b><small>km</small></span></span><span class="ms-days">4 days</span></label>
+    </fieldset>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="#journey" id="begin"><span>Begin the <span data-yname>Char Dham</span> journey</span> <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <button class="film-btn" type="button" data-film><span class="play" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span><span>Watch the film<small>40 seconds</small></span></button>
+    </div>
+    <p class="hero-sum" id="heroSum" aria-live="polite">10 days · about 1,400 km · Ertiga from ₹42,000 <span>(sample)</span></p>
+  </div>
+  <figure class="hero-golu" aria-hidden="true"><picture><source media="(max-width: 899px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="../img/golu/map.webp" alt="" width="517" height="720"></picture><figcaption>Kahan chalein?</figcaption></figure>
+</section>
+
+<!-- ============ THE JOURNEY: one pinned map, one beat per screen ============ -->
+<section class="journey" id="journey" aria-labelledby="j-h">
+  <h2 class="sr" id="j-h">The journey, day by day</h2>
+  <div class="stage" id="stage">
+    <div class="jmap" id="jmap" aria-hidden="true"></div>
+    <div class="photos" id="photos" aria-hidden="true"></div>
+    <div class="hud" id="hud">
+      <button class="hud-y" type="button" data-ymenu="journey" aria-haspopup="dialog" aria-expanded="false"><span class="sr">Change yatra. Now showing: </span><span data-yname>Char Dham</span><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <span class="hud-day" id="hudDay" aria-hidden="true">The evening before</span>
+      <span class="hud-km" aria-hidden="true"><b id="hudKm">0</b> km</span>
+      <span class="hud-route" id="hudRoute" aria-hidden="true">Haridwar</span>
+    </div>
+    <div class="tl" id="tl" aria-hidden="true"><div class="tl-line"><i id="tlDone"></i></div><ol id="tlStops"></ol><img class="tl-car" id="tlCar" src="../img/golu/car.webp" alt="" width="320" height="361"></div>
+    <div class="cards" id="cards"></div>
+    <a class="skipj" href="#fare">Skip to fares</a>
+  </div>
+  <div class="steps" id="steps"></div>
+  <ol class="sr" id="srItin"></ol>
+</section>
+
+<!-- ============ SAFE HANDS: three promises and the driver ============ -->
+<section class="trust" id="trust" aria-labelledby="t-h">
+  <div class="wrap trust-in">
+    <div>
+      <p class="kicker">Safe hands</p>
+      <h2 id="t-h">They travel. <em>You sleep well.</em></h2>
+      <ol class="promises">
+        <li class="rv"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><div><b>Never after dark.</b><span>Every day ends before sunset. Mountain roads at night are where accidents happen.</span></div></li>
+        <li class="rv"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><div><b>A message home, every evening.</b><span>Where the day ended, a photo, and tomorrow's plan — from the driver, on WhatsApp.</span></div></li>
+        <li class="rv"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><div><b>The whole fare, in writing.</b><span>One sheet with everything included, before you pay a token.</span></div></li>
+      </ol>
+    </div>
+    <aside class="driver rv" aria-label="Sample driver profile">
+      <img class="driver-golu" src="../img/golu/driving.webp" alt="Golu at the wheel of the taxi" width="638" height="720" loading="lazy">
+      <div class="driver-card">
+        <p class="eyebrow">Your driver · sample profile</p>
+        <p class="driver-name">Mahesh Rawat</p>
+        <p class="driver-meta">From Ukhimath, below Kedarnath · 12 yatra seasons · Hindi and Garhwali</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Commercial driving licence</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Police verification</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Hill permit and fitness</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Green Card for the route</li>
+        </ul>
+        <p class="driver-note">His photo, car number and phone reach you the evening before you leave.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FARE: three choices, one written total ============ -->
+<section class="fare" id="fare" aria-labelledby="f-h">
+  <div class="wrap">
+    <p class="kicker">Taxi fare · Haridwar and back</p>
+    <h2 id="f-h">Your fare, <em>before you pay a token.</em></h2>
+    <div class="fare-grid">
+      <form class="calc" id="calc" onsubmit="return false">
+        <p class="step"><i>1</i>Your yatra</p>
+        <div class="chips" role="radiogroup" aria-label="Yatra for the fare">
+          <label><input type="radio" name="fy" value="char" checked><span>Char Dham</span></label>
+          <label><input type="radio" name="fy" value="do"><span>Do Dham</span></label>
+          <label><input type="radio" name="fy" value="ked"><span>Kedarnath</span></label>
+          <label><input type="radio" name="fy" value="bad"><span>Badrinath</span></label>
+        </div>
+        <p class="step"><i>2</i>Your car</p>
+        <div class="cars" role="radiogroup" aria-label="Car">
+          <label><input type="radio" name="car" value="dzire"><span><b>Dzire</b><small>Sedan · up to 4</small><i>₹3,400–4,200 a day</i></span></label>
+          <label><input type="radio" name="car" value="ertiga" checked><span><b>Ertiga</b><small>Roomy for 4, seats 6</small><i>₹4,200–5,200 a day</i></span></label>
+          <label><input type="radio" name="car" value="innova"><span><b>Innova Crysta</b><small>Higher seats, easy for parents</small><i>₹5,200–6,500 a day</i></span></label>
+          <label><input type="radio" name="car" value="tempo"><span><b>Tempo Traveller</b><small>Up to 12</small><i>₹7,000–8,800 a day</i></span></label>
+        </div>
+        <p class="step"><i>3</i>Travellers</p>
+        <div class="stepper"><button type="button" id="pMinus" aria-label="One fewer traveller"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="ppl" aria-live="polite">4 travellers</output><button type="button" id="pPlus" aria-label="One more traveller"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+        <p class="caperr" id="capErr" hidden></p>
+        <label class="toggle"><input type="checkbox" id="slow"><span class="sw" aria-hidden="true"></span><span><b>Travelling with parents over 60?</b> Add rest days: shorter drives and a day off after Kedarnath.</span></label>
+      </form>
+      <aside class="sheet" aria-labelledby="sheetH">
+        <img class="sheet-golu" src="../img/golu/fare.webp" alt="" width="495" height="720" loading="lazy">
+        <h3 id="sheetH">Char Dham · 10 days</h3>
+        <p class="sheet-meta" id="sheetMeta">Ertiga · 4 travellers</p>
+        <p class="sheet-total" id="sheetTotal" aria-live="polite">₹42,000 – ₹52,000</p>
+        <p class="sheet-note" id="sheetNote">Sample range for the whole car: ₹4,200 – ₹5,200 a day. GST to confirm.</p>
+        <dl>
+          <dt>Included</dt><dd>Taxi, fuel, tolls, parking, the driver's allowance and his stay.</dd>
+          <dt>Pay separately</dt><dd>Rooms, meals, pony or palki, helicopter.</dd>
+        </dl>
+        <button class="btn btn-wa btn-block" type="button" id="enqBtn"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Get the exact fare on WhatsApp</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section class="faq" id="faq" aria-labelledby="q-h">
+  <div class="wrap faq-in">
+    <div class="faq-head">
+      <p class="kicker">Questions families ask</p>
+      <h2 id="q-h">Before you <em>decide.</em></h2>
+      <img src="../img/golu/wink.webp" alt="Golu giving a thumbs up" width="422" height="720" loading="lazy">
+    </div>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<!-- ============ GOODBYE ============ -->
+<section class="finale" aria-labelledby="fn-h">
+  <div class="wrap finale-in">
+    <img src="../img/golu/wave.webp" alt="Golu waving goodbye" width="534" height="720" loading="lazy">
+    <div>
+      <p class="kicker">Shubh yatra</p>
+      <h2 id="fn-h">The mountains are waiting. <em>So is Golu.</em></h2>
+      <div class="finale-cta"><a class="btn btn-wa" href="#fare">Get the exact fare</a><button class="btn btn-line" type="button" data-ymenu="journey" aria-haspopup="dialog" aria-expanded="false">Choose another yatra</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-brand"><b>Char Dham Taxi</b> · Haridwar and back, by daylight.</p>
+    <p class="foot-note">A UI/UX design prototype for a college assignment, made with AI assistance. The brand, fares, driver and messages are samples; distances and times are approximate. <a href="../">See all design versions</a> (this is v5C, “Milestones”).</p>
+    <p class="foot-credits">Photographs (cropped and colour-graded) from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licensed CC BY-SA: “Ganga aarti of Haridwar” by Swastika Thakur; “Yamunotri shrine” by AaS; “Gangotri temple in evening” by schwiki; “Kedarnath Temple in Rainy season” by Shivam Kumar 766; “Badrinath at night” by Heavren; “Devprayag Confluence Oct 2019” by Ashishjalan8. Relief map rendered from open elevation data. Golu illustrations: AI-generated by the project author.</p>
+  </div>
+</footer>
+
+<dialog class="dlg film" id="filmDlg" aria-label="The journey film">
+  <button class="dlg-x" type="button" data-close aria-label="Close the film"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <iframe id="filmFrame" title="The Char Dham journey, a 40-second film" loading="lazy"></iframe>
+</dialog>
+
+<dialog class="dlg legend" id="legendDlg" aria-labelledby="lgName">
+  <button class="dlg-x" type="button" data-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <p class="lg-deva" id="lgDeva" lang="hi"></p>
+  <h3 id="lgName"></h3>
+  <p class="lg-tag" id="lgTag"></p>
+  <p class="lg-text" id="lgText"></p>
+  <p class="lg-src" id="lgSrc"></p>
+</dialog>
+
+<dialog class="dlg enq" id="enqDlg" aria-labelledby="enqH">
+  <button class="dlg-x" type="button" data-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <form id="enq" novalidate>
+    <h3 id="enqH">Ask for the written fare</h3>
+    <p class="enq-sub">We send your details as a WhatsApp message. <b>In this prototype, nothing is sent.</b></p>
+    <label class="fld"><span>Your name</span><input id="fName" autocomplete="name" required></label>
+    <label class="fld"><span>WhatsApp number</span><input id="fPhone" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" required><small class="err" id="phoneErr" hidden>Please enter a 10-digit Indian mobile number.</small></label>
+    <label class="fld"><span>When do you want to travel?</span><select id="fMonth"><option>May 2027</option><option>June 2027</option><option>September 2027</option><option>October 2027</option></select></label>
+    <p class="wa-prev" id="waText"></p>
+    <button class="btn btn-wa btn-block" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Send on WhatsApp</button>
+  </form>
+  <div class="done" id="done" hidden>
+    <img src="../img/golu/confirmed.webp" alt="Golu holding a confirmed booking" width="538" height="720" loading="lazy">
+    <h3 id="doneH">Thank you.</h3>
+    <p>In the real service, the written fare would reach you on WhatsApp. In this prototype, nothing was sent.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

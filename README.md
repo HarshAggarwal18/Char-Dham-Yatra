@@ -5,12 +5,51 @@ A UI/UX design project: a website for a private-taxi Char Dham yatra from Haridw
 | | Link |
 |---|---|
 | **All versions and side-by-side compare** | https://harshaggarwal18.github.io/Char-Dham-Yatra/ |
-| **Version 4 — Follow the road** (latest) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v4/ |
+| **Version 5A — Slow film** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5a/ |
+| **Version 5B — Day 1 on the road** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5b/ |
+| **Version 5C — Milestones** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5c/ |
+| **Version 5D — Darshan first** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5d/ |
+| **Version 4 — Follow the road** | https://harshaggarwal18.github.io/Char-Dham-Yatra/v4/ |
 | **Version 3 — The scroll journey** | https://harshaggarwal18.github.io/Char-Dham-Yatra/v3/ |
 
-![Version 4: the chosen route draws itself on a relief map beside the yatra choices](docs/v4-desktop.jpg)
+| 5A · Slow film | 5B · Day 1 on the road |
+|---|---|
+| ![5A: the headline beside a road drawing itself slowly on a relief map](docs/v5a-desktop.jpg) | ![5B: a kilometre count above a taxi on a mountain road](docs/v5b-desktop.jpg) |
+| **5C · Milestones** | **5D · Darshan first** |
+| ![5C: four milestone stones under the headline](docs/v5c-desktop.jpg) | ![5D: Kedarnath full screen with four chapter tabs](docs/v5d-desktop.jpg) |
 
 > **This is a design prototype for a college UI/UX assignment, not a real business.** The brand, fares, driver profile and messages are samples; distances and times are approximate. The Call and WhatsApp buttons only show a message, and the enquiry form sends nothing.
+
+---
+
+## Version 5 — four directions to choose from
+
+The review of version 4 found that the journey, the timeline, the photo transitions and everything after them work, and that the opening screen did not: the car moved too fast, and four yatra cards competed with the headline. Version 3's road-and-car animation was also worth keeping.
+
+So version 5 is **four directions that keep v4 from the journey onwards** and change only the opening, and where you choose your yatra. One of them will be taken forward.
+
+| | The idea | Where the eye goes | Why it should land | The trade-off |
+|---|---|---|---|---|
+| **[5A · Slow film](v5a/)** | v4's opening with everything removed except one headline and one button. Behind the words the road draws itself slowly (about 30 s for the Char Dham route), waiting at each dham. | Headline → the moving road and its caption ("Day 5 · Gangotri → Guptkashi") → "Begin the journey" | Movement pulls the eye, so only one thing moves, slowly enough to follow. One action on the screen: nothing to weigh up before the first click. | The yatra choice is quiet: a "Your yatra" pill in the header and a text link. |
+| **[5B · Day 1 on the road](v5b/)** | v3's road made into the opening. Golu holds the taxi door at Haridwar; scrolling drives Day 1 while the sun crosses the sky; the map takes over at the first night stop, with Day 1 already drawn. | Headline → Golu at the door → the kilometre count, clock and one line about the day → the taxi below | You set the speed, so the car can never feel too fast. Scrolling becomes driving: the yatra is done, not watched. | The opening takes 1.5 screens of scrolling. "Start the drive" plays it for you. |
+| **[5C · Milestones](v5c/)** | The four yatras as yellow-topped highway milestones in one fixed row. Tap one and Golu draws that road once, calmly, then stops ("Watch again"). | Headline → the milestones (km and days) → the road drawing → "Begin the Char Dham journey" | The choice becomes part of the scenery instead of four cards fighting the headline, and the road plays once so the screen settles. | It asks for a decision before showing a temple. |
+| **[5D · Darshan first](v5d/)** | The temples full screen, one at a time, with chapter tabs. No map, no options. The yatra is chosen the evening before, at Haridwar: "Kal kahan chalein? Where to, tomorrow?" | The photograph → the headline → the tabs and one-line legends → "Begin at Haridwar" | Emotion before logistics: people buy the story first. The choice comes where it comes up naturally in the story. | Heavier photographs (phone speed 94), and the first screen does not mention the taxi. |
+
+**What all four share**
+
+- **The car never rushes.** Every opening moves at an unhurried pace, or at your own scroll.
+- **One message and one main button** on the first screen (in 5C the choice is the idea).
+- **A yatra switcher on the journey bar** ("Char Dham ▾") in all four. The map, the timeline and the fare follow it. Choosing there jumps to the start of the new journey; choosing in the hero keeps you where you are.
+
+**How to choose.** Show each opening screen on a phone to two or three people (ideally one over 55) for five seconds, then ask: "What does this website offer, and what would you tap?" The fastest, closest answer wins. Directions can be combined, for example 5D's opening with 5B's drive.
+
+**How version 5 is built.** Each `v5x/` folder is a complete copy of version 4 with a different hero (section 2 of `js/main.js` and the end of `css/style.css`), the shared yatra switcher, and the small changes each direction needs:
+
+- 5B gives the journey's first two beats (Haridwar and Day 1) no scroll length, so the map starts at the first night stop.
+- 5D replaces the stats on the Haridwar card with the four-way question.
+- In 5B and 5D the map and the journey photographs load at low priority, because their openings don't use them.
+
+The folders were generated from v4 by a script kept outside the repository. Each folder can be edited by hand like v4; if you edit one, it is no longer in step with the others.
 
 ---
 
@@ -85,9 +124,10 @@ It is kept unchanged as the starting point for version 4. Its code is in `v3/`; 
 
 ```
 index.html        versions page with the side-by-side compare
+v5a/ … v5d/      version 5, four directions: each a full copy of v4 with its own opening
 v4/               version 4: index.html, css/style.css, js/main.js, js/data.js
 v3/               version 3: index.html, css/style.css, js/main.js
-film.html         the 40-second journey film (shared by both versions), with css/film.css and js/film.js
+film.html         the 40-second journey film (shared by every version), with css/film.css and js/film.js
 404.html          "This road isn't on the map" page for wrong links
 img/photos/       photographs used by v3
 img/arrive/       full-screen arrival photographs used by v4 (wide and tall crops)
@@ -100,9 +140,9 @@ There is no build step and no library: plain HTML, CSS and JavaScript.
 
 ## Adding another version
 
-1. Copy `v4/` to `v5/` and change it.
-2. Add a card for it in the root `index.html` (copy the version 4 `<article>`), and an `<option>` in both compare menus.
-3. Commit and push; GitHub Pages publishes it at `/v5/` within a minute or two, and the older versions stay live.
+1. Copy the chosen folder (for example `v5b/`) to `v6/` and change it.
+2. Add a card for it in the root `index.html` (copy a version 5 `<article>`), and an `<option>` in both compare menus.
+3. Commit and push; GitHub Pages publishes it at `/v6/` within a minute or two, and the older versions stay live.
 
 ## Run it on your computer
 
@@ -117,10 +157,16 @@ Lighthouse 12 on a local copy (21 Dec 2026):
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
+| 5A, phone (simulated slow 4G) | 98 | 100 | 100 | 100 |
+| 5B, phone (simulated slow 4G) | 97 | 100 | 100 | 100 |
+| 5C, phone (simulated slow 4G) | 99 | 100 | 100 | 100 |
+| 5D, phone (simulated slow 4G) | 94 | 100 | 100 | 100 |
 | v4, phone (simulated slow 4G) | 98 | 100 | 100 | 100 |
 | v4, desktop | 100 | 100 | 100 | 100 |
 | v3, phone (simulated slow 4G) | 83 | 100 | 100 | 100 |
 | v3, desktop | 99 | 100 | 100 | 100 |
+
+Each version 5 direction was tested in Chromium at the same two sizes: its own opening (the slow film and the header pill in 5A; the scroll-driven drive, the kilometre count and the hand-over to Day 2 in 5B; the milestones and “Watch again” in 5C; the photo tabs and the Haridwar question in 5D), the yatra switcher, and every version 4 check below. All 177 checks passed, with no script errors and no missing files.
 
 Version 4 was also tested in Chromium at 1440 × 900 and 390 × 844: yatra choice syncing between the hero and the fare, the journey rebuilding per yatra, the day and kilometre counters, the legend dialog, fare changes (car, rest days, travellers and the seat-limit switch), form validation, the film dialog, and no horizontal scrolling.
 
