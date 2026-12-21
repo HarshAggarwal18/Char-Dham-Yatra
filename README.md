@@ -1,16 +1,21 @@
-# Char Dham Yatra — website design versions
+# Char Dham Yatra — website design
 
-A UI/UX design project: a website for a private-taxi Char Dham yatra from Haridwar, for families (often sons and daughters booking for parents over 60). Every version stays live in its own folder, so the design can be compared side by side and its changes explained.
+A UI/UX design project: a website for a private-taxi Char Dham yatra from Haridwar, for families (often sons and daughters booking for parents over 60). The final design is at the main address. Every earlier version stays live in its own folder, so the design can be compared side by side and its changes explained.
 
 | | Link |
 |---|---|
-| **All versions and side-by-side compare** | https://harshaggarwal18.github.io/Char-Dham-Yatra/ |
-| **Version 5A — Slow film** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5a/ |
-| **Version 5B — Day 1 on the road** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5b/ |
-| **Version 5C — Milestones** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5c/ |
-| **Version 5D — Darshan first** (latest, one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5d/ |
+| **Final design — Darshan first** | https://harshaggarwal18.github.io/Char-Dham-Yatra/ |
+| **All versions and side-by-side compare** | https://harshaggarwal18.github.io/Char-Dham-Yatra/versions/ |
+| **Version 5A — Slow film** (one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5a/ |
+| **Version 5B — Day 1 on the road** (one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5b/ |
+| **Version 5C — Milestones** (one of four) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5c/ |
+| **Version 5D — Darshan first** (one of four, chosen) | https://harshaggarwal18.github.io/Char-Dham-Yatra/v5d/ |
 | **Version 4 — Follow the road** | https://harshaggarwal18.github.io/Char-Dham-Yatra/v4/ |
 | **Version 3 — The scroll journey** | https://harshaggarwal18.github.io/Char-Dham-Yatra/v3/ |
+
+![The final design: Kedarnath temple full screen, the headline over it, and the four chapter tabs](docs/final-desktop.jpg)
+
+The four directions of version 5 (the final design grew out of 5D):
 
 | 5A · Slow film | 5B · Day 1 on the road |
 |---|---|
@@ -19,6 +24,28 @@ A UI/UX design project: a website for a private-taxi Char Dham yatra from Haridw
 | ![5C: four milestone stones under the headline](docs/v5c-desktop.jpg) | ![5D: Kedarnath full screen with four chapter tabs](docs/v5d-desktop.jpg) |
 
 > **This is a design prototype for a college UI/UX assignment, not a real business.** The brand, fares, driver profile and messages are samples; distances and times are approximate. The Call and WhatsApp buttons only show a message, and the enquiry form sends nothing.
+
+---
+
+## The final design — Darshan first
+
+The four temples first, full screen, one at a time, each with its legend in one line. Then the road from Haridwar, one day at a time, on the pinned map from version 4. The yatra is chosen the evening before, at Haridwar: "Kal kahan chalein? Where to, tomorrow?"
+
+It is direction 5D, chosen from the four directions below, developed further:
+
+| What 5D lacked | What the final design does |
+|---|---|
+| The first screen never said what the service is | The lead line reads "ten days **by private taxi** from Haridwar". |
+| The heaviest photographs of the four directions (phone speed 94) | Hero photos made from the originals with the grain softened before compression: about half the size (desktop 1,035 → 560 KB, phone 628 → 333 KB). Phone speed 95, desktop 100. |
+| The photographs changed on their own with no way to stop them | A **pause button** (WCAG 2.2.2 asks for one on anything that moves for more than five seconds). The photos also wait while the pointer or keyboard focus is on the tabs, and when the page is off screen, then carry on from where they stopped. |
+| On phones the temple's legend was hidden | The active temple's one line ("Where Shiva hid as a bull") sits above the tabs. Swipe sideways to change temple. |
+| The tabs could fall below the first screen on small phones | The first screen fits down to 375 × 667; on short screens the spacing tightens and the small kicker line is dropped. |
+| Tabs only by click | Arrow keys move between temples. |
+| Lived in a sub-folder | It is the site's main address; the versions page moved to `/versions/`. |
+
+**Where the eye goes on the first screen:** the temple photograph → the headline over it → the temple's name and one-line legend in the tabs → "Begin at Haridwar". The pause button and "Watch the film" are there for those who look for them.
+
+**Editing the final design:** the files are `index.html`, `css/style.css`, `js/main.js` and `js/data.js` at the root of the repository. They work like version 4's (see "Editing version 4" below). The hero is section 2 of `js/main.js`, and its photographs are in `img/hero/`.
 
 ---
 
@@ -123,14 +150,16 @@ It is kept unchanged as the starting point for version 4. Its code is in `v3/`; 
 ## What's in the folder
 
 ```
-index.html        versions page with the side-by-side compare
+index.html        the final design (with css/style.css, js/main.js, js/data.js)
+versions/         the versions page with the side-by-side compare
 v5a/ … v5d/      version 5, four directions: each a full copy of v4 with its own opening
 v4/               version 4: index.html, css/style.css, js/main.js, js/data.js
 v3/               version 3: index.html, css/style.css, js/main.js
 film.html         the 40-second journey film (shared by every version), with css/film.css and js/film.js
 404.html          "This road isn't on the map" page for wrong links
 img/photos/       photographs used by v3
-img/arrive/       full-screen arrival photographs used by v4 (wide and tall crops)
+img/arrive/       full-screen arrival photographs used by v4 and later (wide and tall crops)
+img/hero/         lighter temple photographs for the final design's opening
 img/golu/         the 24 Golu poses, plus the car and round avatar
 img/map/          relief maps
 docs/             screenshots for this README and the versions page
@@ -141,7 +170,7 @@ There is no build step and no library: plain HTML, CSS and JavaScript.
 ## Adding another version
 
 1. Copy the chosen folder (for example `v5b/`) to `v6/` and change it.
-2. Add a card for it in the root `index.html` (copy a version 5 `<article>`), and an `<option>` in both compare menus.
+2. Add a card for it in `versions/index.html` (copy a version 5 `<article>`), and an `<option>` in both compare menus.
 3. Commit and push; GitHub Pages publishes it at `/v6/` within a minute or two, and the older versions stay live.
 
 ## Run it on your computer
@@ -157,6 +186,8 @@ Lighthouse 12 on a local copy (21 Dec 2026):
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
+| **Final, phone (simulated slow 4G)** | 95 | 100 | 100 | 100 |
+| **Final, desktop** | 100 | 100 | 100 | 100 |
 | 5A, phone (simulated slow 4G) | 98 | 100 | 100 | 100 |
 | 5B, phone (simulated slow 4G) | 97 | 100 | 100 | 100 |
 | 5C, phone (simulated slow 4G) | 99 | 100 | 100 | 100 |
@@ -165,6 +196,8 @@ Lighthouse 12 on a local copy (21 Dec 2026):
 | v4, desktop | 100 | 100 | 100 | 100 |
 | v3, phone (simulated slow 4G) | 83 | 100 | 100 | 100 |
 | v3, desktop | 99 | 100 | 100 | 100 |
+
+The final design was tested in Chromium at 1440 × 900 and 390 × 844 (63 checks, all passed): the pause button, holding on hover and keyboard focus, arrow keys, swipe, the phone legend line, the lighter photographs, the Haridwar question, the yatra switcher, and every version 4 check. The first screen was also checked at 360 × 740 and 375 × 667, and every link and file on every page was checked after the move.
 
 Each version 5 direction was tested in Chromium at the same two sizes: its own opening (the slow film and the header pill in 5A; the scroll-driven drive, the kilometre count and the hand-over to Day 2 in 5B; the milestones and “Watch again” in 5C; the photo tabs and the Haridwar question in 5D), the yatra switcher, and every version 4 check below. All 177 checks passed, with no script errors and no missing files.
 

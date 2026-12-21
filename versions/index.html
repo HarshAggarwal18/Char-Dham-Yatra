@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Char Dham Yatra — design versions</title>
+<meta name="description" content="A UI/UX design project for a Char Dham pilgrimage taxi website. Every version stays live, so the design can be compared side by side.">
+<meta name="theme-color" content="#FBF4E8">
+<link rel="canonical" href="https://harshaggarwal18.github.io/Char-Dham-Yatra/versions/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Char Dham Yatra — design versions">
+<meta property="og:description" content="Every version of the Char Dham Yatra website design, live side by side.">
+<meta property="og:url" content="https://harshaggarwal18.github.io/Char-Dham-Yatra/versions/">
+<meta property="og:image" content="https://harshaggarwal18.github.io/Char-Dham-Yatra/docs/v4-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--cream:#FBF4E8;--paper:#FFFDF8;--ink:#143A33;--text:#3B4843;--mute:#5F6B66;--line:#E3D8C4;--rust:#B4471C;--deep:#0D3B34;
+  --disp:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--hand:'Caveat',cursive;--pad:clamp(20px,5vw,64px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--text);font:400 16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.05}
+h1 em,h2 em{color:var(--rust)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{max-width:calc(1180px + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.kicker{display:flex;align-items:center;gap:12px;font:600 12px/1.3 var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--rust)}
+.kicker::before{content:"";width:26px;height:1.5px;background:currentColor}
+header{display:flex;align-items:center;gap:10px;padding:22px 0}
+header img{width:34px;height:34px}
+header b{font:500 21px/1 var(--disp);color:var(--ink)}
+header span{margin-left:auto;font-size:14px;color:var(--mute)}
+header .hlink{font:600 14.5px/1 var(--body);color:var(--ink);text-decoration:none;padding:11px 16px;border-radius:12px;border:1.5px solid rgba(13,59,52,.3);background:var(--paper)}
+header .hlink:hover{border-color:var(--ink)}
+.ver.final{border:2px solid var(--ink)}
+.ver.final .tag i{background:var(--ink)}
+.chosen{display:inline-block;margin-left:8px;font:600 11.5px/1 var(--body);letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--rust);padding:6px 9px;border-radius:20px}
+@media (max-width:600px){header span{display:none}header .hlink{margin-left:auto}}
+.intro{padding:56px 0 40px;max-width:760px}
+.intro h1{font-size:clamp(40px,5.4vw,68px);margin:16px 0 16px}
+.intro p{font-size:18px}
+.vers{display:grid;gap:26px;padding-bottom:30px}
+.ver{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px -36px rgba(13,59,52,.4)}
+.shot{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EEE6D6;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .ph{position:absolute;right:14px;bottom:-1px;width:23%;border-radius:12px 12px 0 0;border:3px solid #fff;border-bottom:0;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);aspect-ratio:390/600;object-fit:cover;object-position:top;height:auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--body);letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.tag i{font-style:normal;background:var(--rust);color:#fff;padding:6px 9px;border-radius:20px;letter-spacing:1px}
+.ver h2{font-size:clamp(32px,3.2vw,44px);margin:12px 0 10px}
+.ver .idea{font-size:17.5px;color:var(--ink)}
+.ver h3{font:600 13px/1.3 var(--body);letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:22px 0 10px}
+.ver ul{list-style:none;display:grid;gap:10px}
+.ver li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:15.5px;line-height:1.5}
+.ver li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rust);margin-top:8px}
+.ver li b{color:var(--ink);font-weight:600}
+.ver.old li::before{background:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:14px;border:1.5px solid transparent;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;background:none}
+.btn-ink{background:var(--ink);color:var(--cream)}.btn-ink:hover{background:#0A2E28}
+.btn-line{border-color:rgba(13,59,52,.3);color:var(--ink);background:var(--paper)}.btn-line:hover{border-color:var(--ink)}
+.cmp{padding:70px 0 40px}
+.cmp-head{display:flex;flex-wrap:wrap;align-items:end;gap:18px 30px;margin-bottom:24px}
+.cmp-head h2{font-size:clamp(34px,4vw,52px);margin-top:12px}
+.cmp-head p{max-width:520px}
+.seg{display:inline-flex;margin-left:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;font:600 15px/1 var(--body);color:var(--mute);padding:11px 18px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px;min-width:0}
+.pane-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pane-top label{font:600 13px/1 var(--body);letter-spacing:1.2px;text-transform:uppercase;color:var(--mute)}
+.pane-top select{font:600 15px/1 var(--body);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.pane-top a{margin-left:auto;font-size:14px;color:var(--mute)}
+.screen{position:relative;margin:0 auto;overflow:hidden;border-radius:14px;background:#EEE6D6;border:1px solid var(--line)}
+.screen iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:var(--cream)}
+.phone .screen{width:min(100%,390px);border-radius:28px;border:8px solid #1c2522}
+.cmp-note{font-size:14px;color:var(--mute);margin-top:16px}
+.narrow{display:none}
+.v5{padding:10px 0 60px}
+.v5-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}
+.v5-head h2{font-size:clamp(36px,4.4vw,58px);margin-top:12px}
+.v5-head p{font-size:17px}
+.v5-common{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v5-common li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.5}
+.v5-common b{display:block;font:500 19px/1.2 var(--disp);color:var(--ink);margin-bottom:4px}
+.v5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dir{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px 18px 22px;box-shadow:0 24px 60px -36px rgba(13,59,52,.4)}
+.dir .shot{margin-bottom:18px}
+.dir .tag i{background:var(--ink)}
+.dir h3{font:500 clamp(28px,2.6vw,36px)/1.05 var(--disp);letter-spacing:-.02em;text-transform:none;color:var(--ink);margin:10px 0 8px}
+.dir .idea{font-size:16.5px;color:var(--ink)}
+.dir h4{font:600 12.5px/1.3 var(--body);letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.dir ol{list-style:none;counter-reset:e;display:grid;gap:6px}
+.dir ol li{counter-increment:e;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:15px;line-height:1.45}
+.dir ol li::before{content:counter(e);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rust);color:#fff;font:600 12px/1 var(--body);margin-top:1px}
+.dir p.why,.dir p.cost{font-size:15px;line-height:1.55}
+.dir p.cost{color:var(--mute)}
+.dir .acts{margin-top:auto;padding-top:20px}
+.pick-how{margin-top:26px;background:var(--deep);color:#E9EFEA;border-radius:22px;padding:24px 28px;font-size:16px}
+.pick-how b{color:#fff}
+.pick-how h3{color:#fff;font-size:26px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;margin-top:40px;font-size:14.5px;color:var(--mute)}
+footer p+p{margin-top:8px}
+@media (max-width:860px){
+  .v5-head,.v5-grid,.v5-common{grid-template-columns:1fr}
+  .ver{grid-template-columns:1fr;padding:18px}
+  .panes{grid-template-columns:1fr}
+  .pane:nth-child(2){display:none}
+  .narrow{display:block}
+  .seg{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="../favicon.svg" alt=""><b>Char Dham Yatra</b><span>UI/UX design project</span><a class="hlink" href="../">Open the final design →</a></header>
+
+  <section class="intro">
+    <p class="kicker">Design versions</p>
+    <h1>One website, <em>every version live.</em></h1>
+    <p>A website design for a Char Dham pilgrimage taxi from Haridwar. Each version stays online in its own folder, so you can open them, compare them side by side, and see how the design changed and why. Version 5 tried four directions; the fourth, “Darshan first”, was chosen and developed into the <a href="../">final design</a>.</p>
+  </section>
+
+  <section class="vers" aria-label="Final design" style="padding-bottom:50px">
+    <article class="ver final">
+      <a class="shot" href="../"><img src="../docs/final-desktop.jpg" alt="The final design: Kedarnath temple full screen, the headline over it, and four chapter tabs with a pause button" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/final-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+      <div>
+        <p class="tag"><i>Final</i> December 2026 · developed from 5D</p>
+        <h2>Darshan first</h2>
+        <p class="idea">The four temples first, full screen, one at a time, each with its legend in one line. Then the road from Haridwar, one day at a time. The yatra is chosen the evening before, at Haridwar: “Kal kahan chalein?”</p>
+        <h3>What was developed after 5D</h3>
+        <ul>
+          <li><span><b>Says what it is.</b> The first screen now reads “ten days by private taxi from Haridwar”.</span></li>
+          <li><span><b>Lighter photographs.</b> The temple photos are about half the size (phone speed score 95, desktop 100).</span></li>
+          <li><span><b>Moving pictures can be stopped.</b> A pause button, as accessibility guidelines ask for anything that moves for more than five seconds. The photos also wait while you are on the tabs, then carry on where they stopped.</span></li>
+          <li><span><b>Made for phones.</b> Swipe sideways between temples; the temple's one-line legend sits above the tabs; the whole first screen fits even small phones (375 × 667).</span></li>
+          <li><span><b>Keyboard.</b> Arrow keys move between the temples.</span></li>
+        </ul>
+        <div class="acts"><a class="btn btn-ink" href="../">Open the final design</a><a class="btn btn-line" href="#compare" data-load="v4|final">Compare with v4</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="v5" aria-labelledby="v5H">
+    <div class="v5-head">
+      <div>
+        <p class="kicker">Version 5 · four directions · December 2026</p>
+        <h2 id="v5H">Same journey, <em>four ways in.</em></h2>
+      </div>
+      <p>From the v4 review: the journey, the timeline, the photo transitions and everything after them work. The opening screen did not: the car moved too fast, and four yatra cards competed with the headline. So all four directions keep v4 from the journey onwards and change only the opening, and where you choose your yatra.</p>
+      <ul class="v5-common">
+        <li><b>The car never rushes.</b> Each opening moves at an unhurried pace, or at your own scroll.</li>
+        <li><b>One message, one main button.</b> Nothing else on the first screen asks for a decision, except in 5C, where the choice is the idea.</li>
+        <li><b>The choice moved off the cards.</b> A small “Char Dham ▾” switcher on the journey bar works in all four, and the map, timeline and fare follow it.</li>
+      </ul>
+    </div>
+    <div class="v5-grid">
+      <article class="dir">
+        <a class="shot" href="../v5a/"><img src="../docs/v5a-desktop.jpg" alt="Version 5A: the headline on the left and a road drawing itself slowly across a relief map on the right" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v5a-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+        <p class="tag"><i>5A</i> Direction 1 of 4</p>
+        <h3>Slow film</h3>
+        <p class="idea">The v4 opening with everything taken away except one headline and one button. Behind the words, the road draws itself slowly, waiting at each dham.</p>
+        <h4>Where the eye goes</h4>
+        <ol><li><span>The headline: <i>Char Dham, apni raftaar se.</i></span></li><li><span>The red road moving behind it, with a caption such as “Day 5 · Gangotri → Guptkashi”</span></li><li><span>“Begin the journey”</span></li></ol>
+        <h4>Why it should land</h4>
+        <p class="why">Movement pulls the eye, so only one thing moves, and slowly enough to follow: about 30 seconds for the whole Char Dham route, with a pause at every temple. With one action on the screen there is nothing to weigh up before the first click.</p>
+        <h4>The trade-off</h4>
+        <p class="cost">The choice of yatra is quiet: a “Your yatra” pill in the header and a text link under the buttons.</p>
+        <div class="acts"><a class="btn btn-ink" href="../v5a/">Open 5A</a><a class="btn btn-line" href="#compare" data-load="v4|v5a">Compare with v4</a></div>
+      </article>
+      <article class="dir">
+        <a class="shot" href="../v5b/"><img src="../docs/v5b-desktop.jpg" alt="Version 5B: a big kilometre count above a taxi driving along a mountain road" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v5b-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+        <p class="tag"><i>5B</i> Direction 2 of 4</p>
+        <h3>Day 1 on the road</h3>
+        <p class="idea">The v3 road you liked, made into the opening. Golu holds the taxi door at Haridwar. Your scroll drives Day 1; the sun crosses the sky; the map takes over at the first night stop.</p>
+        <h4>Where the eye goes</h4>
+        <ol><li><span>The headline</span></li><li><span>Golu at the taxi door: “Aaiye, baithiye!”</span></li><li><span>As you scroll: the big kilometre count, the clock and one line about the day</span></li><li><span>The taxi on the road below it</span></li></ol>
+        <h4>Why it should land</h4>
+        <p class="why">You set the speed, so the car can never feel too fast. Scrolling becomes driving: the yatra is something you do, not something you watch. When the map appears, Day 1 is already drawn on it, so the story carries on without a jump.</p>
+        <h4>The trade-off</h4>
+        <p class="cost">The opening takes one and a half screens of scrolling. “Start the drive” plays it for you, and “Skip to fares” sits on the journey bar.</p>
+        <div class="acts"><a class="btn btn-ink" href="../v5b/">Open 5B</a><a class="btn btn-line" href="#compare" data-load="v4|v5b">Compare with v4</a></div>
+      </article>
+      <article class="dir">
+        <a class="shot" href="../v5c/"><img src="../docs/v5c-desktop.jpg" alt="Version 5C: four milestone stones under the headline, and a road being drawn on the map" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v5c-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+        <p class="tag"><i>5C</i> Direction 3 of 4</p>
+        <h3>Milestones</h3>
+        <p class="idea">The four yatras as highway milestones, the yellow-topped stones every road traveller in India knows, standing in one fixed row. Tap one and Golu draws that road once, calmly, then stops.</p>
+        <h4>Where the eye goes</h4>
+        <ol><li><span>The headline</span></li><li><span>The four milestones, with kilometres and days</span></li><li><span>The road drawing itself for the chosen stone</span></li><li><span>“Begin the Char Dham journey” (the button names your choice)</span></li></ol>
+        <h4>Why it should land</h4>
+        <p class="why">The choice becomes part of the scenery instead of four cards competing with the headline. The road plays once and stops, so the screen settles and the eye can rest; “Watch again” is there if wanted.</p>
+        <h4>The trade-off</h4>
+        <p class="cost">Of the four, this one asks for a decision first. Visitors who only want the story see a choice before they see a temple.</p>
+        <div class="acts"><a class="btn btn-ink" href="../v5c/">Open 5C</a><a class="btn btn-line" href="#compare" data-load="v4|v5c">Compare with v4</a></div>
+      </article>
+      <article class="dir">
+        <a class="shot" href="../v5d/"><img src="../docs/v5d-desktop.jpg" alt="Version 5D: Kedarnath temple full screen, with the headline and four chapter tabs over it" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v5d-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+        <p class="tag"><i>5D</i> Direction 4 of 4 <span class="chosen">Chosen</span></p>
+        <h3>Darshan first</h3>
+        <p class="idea">The temples themselves, full screen, one at a time. No map and no options: the story first. The choice of yatra waits for the evening before, at Haridwar: “Kal kahan chalein? Where to, tomorrow?”</p>
+        <h4>Where the eye goes</h4>
+        <ol><li><span>The temple photograph</span></li><li><span>The headline over it</span></li><li><span>The chapter tabs: each dham with its one-line legend</span></li><li><span>“Begin at Haridwar”</span></li></ol>
+        <h4>Why it should land</h4>
+        <p class="why">Emotion before logistics, the principle of your book idea: people buy the story first. The yatra is chosen where the question comes up naturally in the story, the night before setting off.</p>
+        <h4>The trade-off</h4>
+        <p class="cost">Photographs are heavier (phone speed score 94, against 97–99 for the others), and the first screen does not mention the taxi.</p>
+        <div class="acts"><a class="btn btn-ink" href="../v5d/">Open 5D</a><a class="btn btn-line" href="#compare" data-load="v5d|final">Compare with the final</a></div>
+      </article>
+    </div>
+    <div class="pick-how">
+      <h3>How to choose</h3>
+      <p>Open each one on a phone first: most visitors will. Show each opening screen to two or three people (ideally one over 55) for <b>five seconds</b>, then ask: “What does this website offer, and what would you tap?” The direction with the fastest, closest answer (“a taxi for the Char Dham yatra; I'd start the journey”) wins. Directions can also be combined, for example 5D's opening with 5B's drive.</p>
+    </div>
+  </section>
+
+  <section class="vers" aria-label="Earlier versions">
+    <article class="ver">
+      <a class="shot" href="../v4/"><img src="../docs/v4-desktop.jpg" alt="Version 4 home screen: a route drawing itself on a map beside the yatra choices" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v4-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+      <div>
+        <p class="tag">Version 4 · December 2026</p>
+        <h2>Follow the road</h2>
+        <p class="idea">Pick a yatra and the map draws your road. Then scroll to drive it: one day, one place and one message at a time.</p>
+        <h3>What changed after v3, and why</h3>
+        <ul>
+          <li><span><b>Too much at once → one idea per screen.</b> Each step shows a single card with one headline and one action; details open only when asked (“Read the legend”).</span></li>
+          <li><span><b>“Where am I?” → a map that stays put.</b> The journey pins a map to the screen. Golu's car drives each leg, the camera follows, and the day, kilometres and a stop timeline update as you scroll.</span></li>
+          <li><span><b>Easy-to-miss film button → the hero is the film.</b> Your chosen route draws itself behind the headline in a loop. On phones the camera rides with the car. “Watch the film” is a large, separate button.</span></li>
+          <li><span><b>Every section looked alike → a rhythm.</b> Drives on a light map alternate with arrivals on full-screen photographs, so each dham feels like reaching somewhere.</span></li>
+          <li><span><b>Choose your yatra.</b> Char Dham, Do Dham, Kedarnath or Badrinath: the map, the journey, the timeline and the fare all follow the choice.</span></li>
+        </ul>
+        <div class="acts"><a class="btn btn-line" href="../v4/">Open version 4</a><a class="btn btn-line" href="#compare" data-load="v3|v4">Compare with v3</a></div>
+      </div>
+    </article>
+
+    <article class="ver old">
+      <a class="shot" href="../v3/"><img src="../docs/v3-desktop.jpg" alt="Version 3 home screen: Kedarnath photo in an arch with Golu" loading="lazy" width="1440" height="900"><img class="ph" src="../docs/v3-phone.jpg" alt="" loading="lazy" width="390" height="600"></a>
+      <div>
+        <p class="tag">Version 3 · December 2026</p>
+        <h2>The scroll journey</h2>
+        <p class="idea">A light, inviting theme with all 24 Golu poses. A trip counter and a winding road with Golu's car run as you scroll, followed by the four dham chapters and the fare.</p>
+        <h3>What it got right</h3>
+        <ul>
+          <li><span><b>Warm and trustworthy:</b> cream and green, real photographs, the fare written out in full.</span></li>
+          <li><span><b>Golu as a guide</b> made the journey friendly, especially for families booking for parents.</span></li>
+        </ul>
+        <h3>Why it was redesigned</h3>
+        <ul>
+          <li><span>Many messages on every screen, so the eye had nowhere to settle.</span></li>
+          <li><span>Sections looked alike, so the sense of moving from place to place was weak.</span></li>
+          <li><span>The journey film was hidden behind a small button.</span></li>
+        </ul>
+        <div class="acts"><a class="btn btn-line" href="../v3/">Open version 3</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cmp phone" id="compare" aria-labelledby="cmpH">
+    <div class="cmp-head">
+      <div>
+        <p class="kicker">Side by side</p>
+        <h2 id="cmpH">Compare versions</h2>
+      </div>
+      <p>Any two versions run live below. Scroll inside each screen, or switch between phone and desktop size.</p>
+      <div class="seg" role="group" aria-label="Screen size">
+        <button type="button" data-mode="phone" aria-pressed="true">Phone</button>
+        <button type="button" data-mode="desktop" aria-pressed="false">Desktop</button>
+      </div>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <div class="pane-top"><label for="sA">Left</label><select id="sA"><option value="final">Final design</option><option value="v3">Version 3</option><option value="v4" selected>Version 4</option><option value="v5a">5A · Slow film</option><option value="v5b">5B · Day 1 on the road</option><option value="v5c">5C · Milestones</option><option value="v5d">5D · Darshan first</option></select><a href="../v4/" id="oA">Open full page</a></div>
+        <div class="screen" id="scA"><iframe id="fA" title="Left version" loading="lazy"></iframe></div>
+      </div>
+      <div class="pane">
+        <div class="pane-top"><label for="sB">Right</label><select id="sB"><option value="final" selected>Final design</option><option value="v3">Version 3</option><option value="v4">Version 4</option><option value="v5a">5A · Slow film</option><option value="v5b">5B · Day 1 on the road</option><option value="v5c">5C · Milestones</option><option value="v5d">5D · Darshan first</option></select><a href="../" id="oB">Open full page</a></div>
+        <div class="screen" id="scB"><iframe id="fB" title="Right version" loading="lazy"></iframe></div>
+      </div>
+    </div>
+    <p class="cmp-note narrow">On a phone only one screen fits: pick the version above, or open this page on a laptop to see two at once.</p>
+  </section>
+
+  <footer>
+    <p>A UI/UX design prototype for a college assignment, made with AI assistance. The brand, fares, driver and messages are samples; distances and times are approximate.</p>
+    <p>Photo credits are in the footer of each version. Source code and notes: <a href="https://github.com/HarshAggarwal18/Char-Dham-Yatra">GitHub repository</a>.</p>
+  </footer>
+</div>
+
+<script>
+// Side-by-side compare: each pane is a live iframe. "Phone" renders it at 390 px wide;
+// "Desktop" renders it at 1440 × 900 and scales it down to fit the pane.
+(() => {
+  const sec = document.getElementById('compare');
+  const panes = [['sA', 'fA', 'scA', 'oA'], ['sB', 'fB', 'scB', 'oB']].map(ids => ids.map(id => document.getElementById(id)));
+  let mode = 'phone';
+  function size() {
+    panes.forEach(([, fr, sc]) => {
+      if (mode === 'phone') {
+        const w = Math.min(390, sc.parentElement.clientWidth - 28 - 16);
+        const h = Math.min(760, innerHeight - 120);
+        Object.assign(fr.style, { width: w + 'px', height: h + 'px', transform: 'none' });
+        sc.style.height = (h + 16) + 'px';
+      } else {
+        const w = sc.parentElement.clientWidth - 28, k = w / 1440;
+        Object.assign(fr.style, { width: '1440px', height: '900px', transform: `scale(${k})` });
+        sc.style.width = w + 'px'; sc.style.height = (900 * k) + 'px';
+      }
+    });
+  }
+  const url = v => v === 'final' ? '../' : '../' + v + '/';
+  function load() { panes.forEach(([sel, fr, , open]) => { const u = url(sel.value); if (fr.dataset.v !== sel.value) { fr.dataset.v = sel.value; fr.src = u; } open.href = u; }); }
+  panes.forEach(([sel]) => sel.addEventListener('change', load));
+  sec.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    sec.classList.toggle('phone', mode === 'phone');
+    sec.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    panes.forEach(([, , sc]) => { sc.style.width = ''; });
+    size();
+  }));
+  document.querySelectorAll('[data-load]').forEach(a => a.addEventListener('click', () => {
+    const [l, r] = a.dataset.load.split('|'); panes[0][0].value = l; panes[1][0].value = r; load();
+  }));
+  // load the live pages only when the compare section comes near the screen
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { load(); size(); ob.disconnect(); } }, { rootMargin: '400px' }).observe(sec);
+  addEventListener('resize', size);
+  size();
+})();
+</script>
+</body>
+</html>
